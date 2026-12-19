@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="glass">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Бильярд 2P</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html {
+      --bg: #09090b;
+      --pill-bg: rgba(18, 18, 20, 0.88);
+      --pill-text: #fafafa;
+      --pill-hover: rgba(38, 38, 42, 0.95);
+      --modal-bg: rgba(18, 18, 20, 0.96);
+      --modal-text: #fafafa;
+      --modal-muted: #a1a1aa;
+      --modal-btn-bg: #e4e4e7;
+      --modal-btn-text: #09090b;
+      --cloth: #0c4a2a;
+      --wood: #8b5a36;
+      --pocket: #000000;
+      --cue-color: #f8fafc;
+      --cue-border: #94a3b8;
+      --red-ball: #ef4444;
+      --blue-ball: #3b82f6;
+      --black-ball: #111827;
+      --power-bg: rgba(15, 23, 42, 0.6);
+      --power-border: rgba(255, 255, 255, 0.75);
+      --badge-bg: rgba(255, 255, 255, 0.96);
+      --badge-text: #0f172a;
+      --toast-bg: rgba(18, 18, 20, 0.95);
+      --toast-text: #fafafa;
+      --aim-line: rgba(255, 255, 255, 0.85);
+      --aim-good: rgba(34, 197, 94, 0.95);
+      --aim-bad: rgba(250, 204, 21, 0.9);
+    }
+    html[data-theme="amber"] {
+      --bg: #1a0c04; --pill-bg: rgba(48, 26, 12, 0.92); --pill-text: #fff7ed;
+      --pill-hover: rgba(64, 36, 18, 0.95); --modal-bg: rgba(32, 16, 8, 0.96);
+      --modal-text: #fff7ed; --modal-muted: #fbbf24;
+      --modal-btn-bg: #fbbf24; --modal-btn-text: #1a0c04;
+      --cloth: #6b3410; --wood: #5a3418; --pocket: #1a0c04;
+      --cue-color: #fff7ed; --cue-border: #fbbf24;
+      --red-ball: #ff5555; --blue-ball: #60a5fa; --black-ball: #1a0c04;
+      --power-bg: rgba(0, 0, 0, 0.5); --power-border: rgba(255, 200, 130, 0.75);
+      --badge-bg: rgba(48, 26, 12, 0.96); --badge-text: #fff7ed;
+      --toast-bg: rgba(48, 26, 12, 0.95); --toast-text: #fff7ed;
+    }
+    html[data-theme="amoled"] {
+      --bg: #000000; --pill-bg: #000000; --pill-text: #fafafa;
+      --pill-hover: #111111; --modal-bg: #000000;
+      --modal-text: #fafafa; --modal-muted: #a1a1aa;
+      --modal-btn-bg: #fafafa; --modal-btn-text: #000000;
+      --cloth: #0e4a1f; --wood: #1c1c1c; --pocket: #000000;
+      --cue-color: #ffffff; --cue-border: #a1a1aa;
+      --red-ball: #ef4444; --blue-ball: #3b82f6; --black-ball: #000000;
+      --power-bg: rgba(255, 255, 255, 0.15); --power-border: #262626;
+      --badge-bg: #111111; --badge-text: #fafafa;
+      --toast-bg: #111111; --toast-text: #fafafa;
+    }
+    html[data-theme="green"] {
+      --bg: #02140e; --pill-bg: rgba(10, 34, 24, 0.92); --pill-text: #ecfdf5;
+      --pill-hover: rgba(16, 44, 32, 0.95); --modal-bg: rgba(6, 22, 16, 0.96);
+      --modal-text: #ecfdf5; --modal-muted: #6ee7b7;
+      --modal-btn-bg: #34d399; --modal-btn-text: #022c22;
+      --cloth: #043a22; --wood: #3f2a1a; --pocket: #02140e;
+      --cue-color: #ecfdf5; --cue-border: #34d399;
+      --red-ball: #ff5555; --blue-ball: #60a5fa; --black-ball: #02140e;
+      --power-bg: rgba(0, 0, 0, 0.5); --power-border: rgba(110, 231, 183, 0.75);
+      --badge-bg: rgba(10, 34, 24, 0.96); --badge-text: #ecfdf5;
+      --toast-bg: rgba(10, 34, 24, 0.95); --toast-text: #ecfdf5;
+    }
+    html[data-theme="midnight"] {
+      --bg: #060b18; --pill-bg: rgba(14, 24, 46, 0.92); --pill-text: #eff6ff;
+      --pill-hover: rgba(20, 32, 58, 0.95); --modal-bg: rgba(8, 14, 30, 0.96);
+      --modal-text: #eff6ff; --modal-muted: #93c5fd;
+      --modal-btn-bg: #60a5fa; --modal-btn-text: #060b18;
+      --cloth: #16263f; --wood: #2c1a0f; --pocket: #060b18;
+      --cue-color: #eff6ff; --cue-border: #60a5fa;
+      --red-ball: #ff5555; --blue-ball: #60a5fa; --black-ball: #060b18;
+      --power-bg: rgba(0, 0, 0, 0.5); --power-border: rgba(147, 197, 253, 0.75);
+      --badge-bg: rgba(14, 24, 46, 0.96); --badge-text: #eff6ff;
+      --toast-bg: rgba(14, 24, 46, 0.95); --toast-text: #eff6ff;
+    }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background: var(--bg);
+      touch-action: none; user-select: none;
+      font-family: system-ui, -apple-system, Roboto, sans-serif;
+    }
+    #game { display: block; width: 100vw; height: 100vh; }
+
+    #turnRing {
+      position: fixed; inset: 0; pointer-events: none; z-index: 15;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .pill {
+      position: fixed; z-index: 20;
+      background: var(--pill-bg); color: var(--pill-text);
+      font-weight: 900; border: 0;
+      box-shadow: 0 6px 18px rgba(10, 25, 40, 0.35);
+      touch-action: manipulation;
+    }
+    #exitBtn {
+      top: env(safe-area-inset-top, 0);
+      right: calc(14px + env(safe-area-inset-right, 0));
+      padding: 9px 16px;
+      border-radius: 0 0 18px 18px;
+      font-size: 12px; letter-spacing: 0.06em;
+    }
+    #menuBtn {
+      top: env(safe-area-inset-top, 0);
+      left: calc(14px + env(safe-area-inset-left, 0));
+      padding: 9px 16px;
+      border-radius: 0 0 18px 18px;
+      font-size: 12px; letter-spacing: 0.06em;
+      transition: background 0.15s ease, color 0.15s ease;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    #turnIndicator {
+      top: env(safe-area-inset-top, 0);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 16px;
+      border-radius: 0 0 18px 18px;
+      font-size: 13px;
+      display: flex; align-items: center; gap: 8px;
+      white-space: nowrap;
+      letter-spacing: 0.03em;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; transition: transform 0.2s; }
+    .dot.p1 { background: var(--red-ball); }
+    .dot.p2 { background: var(--blue-ball); }
+    .dot.active { animation: pulseDot 1.1s ease-in-out infinite; }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.5); }
+    }
+
+    #scorePill {
+      bottom: env(safe-area-inset-bottom, 0);
+      left: calc(14px + env(safe-area-inset-left, 0));
+      padding: 8px 14px;
+      border-radius: 18px 18px 0 0;
+      display: flex; align-items: center; gap: 8px; font-size: 14px;
+    }
+    .mini-btn {
+      background: var(--pill-hover); border: 0;
+      border-radius: 9px; padding: 3px 8px;
+      font-size: 12px; font-weight: 800;
+      color: var(--pill-text);
+    }
+    #powerWrap {
+      position: fixed; left: 50%;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0));
+      transform: translateX(-50%);
+      z-index: 20;
+      width: min(260px, 52vw);
+      height: 12px;
+      background: var(--power-bg);
+      border-radius: 999px; padding: 2px;
+      border: 1.5px solid var(--power-border);
+    }
+    #powerFill { width: 0%; height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #22c55e, #facc15, #ef4444); }
+
+    .turn-badge {
+      position: fixed; top: 50%; z-index: 30; pointer-events: none;
+      background: var(--badge-bg); color: var(--badge-text);
+      padding: 10px 18px; border-radius: 16px;
+      font-weight: 900; font-size: 15px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.35);
+      opacity: 0; transition: opacity 0.2s ease;
+    }
+    #badgeLeft { left: 8px; transform: translateY(-50%) rotate(-90deg); }
+    #badgeRight { right: 8px; transform: translateY(-50%) rotate(90deg); }
+    .turn-badge.show { opacity: 1; }
+
+    #toast {
+      position: fixed; bottom: 92px; left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--toast-bg); color: var(--toast-text);
+      padding: 8px 16px; border-radius: 999px;
+      font-weight: 800; font-size: 13px;
+      z-index: 35; pointer-events: none;
+      opacity: 0; transition: opacity 0.2s ease, transform 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      white-space: nowrap;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    #modal {
+      position: fixed; inset: 0; z-index: 40; display: none;
+      align-items: center; justify-content: center;
+      background: rgba(10, 20, 35, 0.55); padding: 16px;
+    }
+    #modal.open { display: flex; }
+    .modal-card {
+      background: var(--modal-bg); color: var(--modal-text);
+      border-radius: 20px; padding: 20px;
+      max-width: 360px; width: 100%; text-align: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+    .modal-card h2 { margin: 0 0 8px; font-size: 20px; }
+    .modal-card p { margin: 0 0 14px; font-size: 14px; color: var(--modal-muted); }
+    .modal-card button {
+      background: var(--modal-btn-bg); color: var(--modal-btn-text);
+      border: 0; border-radius: 12px; padding: 10px 20px;
+      font-weight: 800; font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="turnRing"></div>
+
+  <button id="menuBtn" class="pill" type="button">← МЕНЮ</button>
+  <button id="exitBtn" class="pill" type="button">ЗАНОВО</button>
+
+  <div id="turnIndicator" class="pill">
+    <span class="dot" id="tiDot"></span>
+    <span id="tiText">Ходит Игрок 1</span>
+  </div>
+
+  <div id="scorePill" class="pill">
+    <span class="dot p1" id="dot1"></span><span id="s1">7</span>
+    <span>•</span>
+    <span id="s2">7</span><span class="dot p2" id="dot2"></span>
+    <button id="rulesBtn" class="mini-btn" type="button">?</button>
+  </div>
+
+  <div id="powerWrap"><div id="powerFill"></div></div>
+
+  <div id="badgeLeft" class="turn-badge">ХОД ИГРОКА 1</div>
+  <div id="badgeRight" class="turn-badge">ХОД ИГРОКА 2</div>
+
+  <div id="toast"></div>
+
+  <div id="modal">
+    <div class="modal-card">
+      <h2 id="modalTitle">Правила</h2>
+      <p id="modalText"></p>
+      <button id="modalBtn" type="button">Играть</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    const powerFill = document.getElementById('powerFill');
+    const badgeLeft = document.getElementById('badgeLeft');
+    const badgeRight = document.getElementById('badgeRight');
+    const s1El = document.getElementById('s1');
+    const s2El = document.getElementById('s2');
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+    const modalBtn = document.getElementById('modalBtn');
+    const toastEl = document.getElementById('toast');
+    const menuBtn = document.getElementById('menuBtn');
+
+    const W = 1000, H = 540;
+    const PAD_X = 76, PAD_Y = 58;
+    const TABLE_W = W - PAD_X * 2, TABLE_H = H - PAD_Y * 2;
+    const BALL_R = 15.5;
+    const POCKET_R = 36;
+
+    const POCKETS = [
+      [PAD_X, PAD_Y], [W / 2, PAD_Y - 3], [W - PAD_X, PAD_Y],
+      [PAD_X, H - PAD_Y], [W / 2, H - PAD_Y + 3], [W - PAD_X, H - PAD_Y]
+    ];
+
+    let themeColors = {};
+    function readThemeColors() {
+      const s = getComputedStyle(document.documentElement);
+      themeColors = {
+        bg: s.getPropertyValue('--bg').trim() || '#09090b',
+        cloth: s.getPropertyValue('--cloth').trim() || '#0c4a2a',
+        wood: s.getPropertyValue('--wood').trim() || '#8b5a36',
+        pocket: s.getPropertyValue('--pocket').trim() || '#000000',
+        cueColor: s.getPropertyValue('--cue-color').trim() || '#f8fafc',
+        cueBorder: s.getPropertyValue('--cue-border').trim() || '#94a3b8',
+        red: s.getPropertyValue('--red-ball').trim() || '#ef4444',
+        blue: s.getPropertyValue('--blue-ball').trim() || '#3b82f6',
+        black: s.getPropertyValue('--black-ball').trim() || '#111827',
+        aimLine: s.getPropertyValue('--aim-line').trim() || 'rgba(255,255,255,0.85)',
+        aimGood: s.getPropertyValue('--aim-good').trim() || 'rgba(34,197,94,0.95)',
+        aimBad: s.getPropertyValue('--aim-bad').trim() || 'rgba(250,204,21,0.9)'
+      };
+    }
+    readThemeColors();
+
+    let balls = [];
+    let turn = 1;
+    let pottedThisShot = [];
+    let moving = false;
+    let ballInHand = false;
+    let aiming = false;
+    let aimAngle = 0;
+    let power = 0;
+    let aimStartPos = null;
+    let aimMoved = false;
+    let badgeTimer = null;
+    let toastTimer = null;
+    let gameOver = false;
+    let paused = false;
+
+    function isRedBall(id) { return id >= 1 && id <= 7; }
+    function isBlueBall(id) { return id >= 9 && id <= 15; }
+    function isOwnBall(player, id) {
+      if (id === 0 || id === 8) return false;
+      return player === 1 ? isRedBall(id) : isBlueBall(id);
+    }
+    function remainingOwn(player) {
+      return balls.filter(b => !b.pocketed && isOwnBall(player, b.id)).length;
+    }
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1500);
+    }
+
+    function showTurnBadge(player, customText) {
+      clearTimeout(badgeTimer);
+      badgeLeft.classList.remove('show');
+      badgeRight.classList.remove('show');
+      const el = player === 1 ? badgeLeft : badgeRight;
+      el.textContent = customText || (player === 1 ? 'ХОД ИГРОКА 1' : 'ХОД ИГРОКА 2');
+      requestAnimationFrame(() => el.classList.add('show'));
+      badgeTimer = setTimeout(() => el.classList.remove('show'), 1100);
+    }
+
+    function updateTurnVisual() {
+      if (!themeColors.red) return;
+      const color = turn === 1 ? themeColors.red : themeColors.blue;
+      const ring = document.getElementById('turnRing');
+      if (ring) {
+        ring.style.boxShadow = 'inset 0 0 80px ' + color + '55, inset 0 0 0 4px ' + color + 'cc';
+      }
+      const tiText = document.getElementById('tiText');
+      const tiDot = document.getElementById('tiDot');
+      if (tiText) tiText.textContent = 'Ходит Игрок ' + turn;
+      if (tiDot) tiDot.style.background = color;
+      const d1 = document.getElementById('dot1');
+      const d2 = document.getElementById('dot2');
+      if (d1) d1.classList.toggle('active', turn === 1);
+      if (d2) d2.classList.toggle('active', turn === 2);
+    }
+
+    function updateHud() {
+      s1El.textContent = remainingOwn(1);
+      s2El.textContent = remainingOwn(2);
+    }
+
+    function rackBalls() {
+      balls = [{ id: 0, x: PAD_X + TABLE_W * 0.24, y: H / 2, vx: 0, vy: 0, pocketed: false }];
+      const order = [1, 9, 2, 10, 8, 3, 11, 4, 12, 5, 13, 6, 14, 7, 15];
+      let idx = 0;
+      const startX = PAD_X + TABLE_W * 0.68;
+      const dx = BALL_R * 1.76;
+      const dy = BALL_R * 2.04;
+      for (let col = 0; col < 5; col++) {
+        const count = col + 1;
+        const startY = H / 2 - ((count - 1) * dy) / 2;
+        for (let row = 0; row < count; row++) {
+          balls.push({
+            id: order[idx++],
+            x: startX + col * dx,
+            y: startY + row * dy,
+            vx: 0, vy: 0,
+            pocketed: false
+          });
+        }
+      }
+      turn = 1;
+      pottedThisShot = [];
+      moving = false;
+      ballInHand = false;
+      power = 0;
+      powerFill.style.width = '0%';
+      gameOver = false;
+      updateHud();
+      updateTurnVisual();
+      showTurnBadge(1);
+    }
+
+    function cueBall() { return balls[0]; }
+
+    function toGameCoords(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const scale = Math.min(rect.width / W, rect.height / H);
+      const ox = (rect.width - W * scale) / 2;
+      const oy = (rect.height - H * scale) / 2;
+      return { x: (clientX - ox) / scale, y: (clientY - oy) / scale };
+    }
+
+    function startAim(e) {
+      if (moving || gameOver || modal.classList.contains('open')) return;
+      const p = toGameCoords(e.clientX, e.clientY);
+      const cb = cueBall();
+      if (ballInHand) {
+        let px = Math.max(PAD_X + BALL_R, Math.min(W - PAD_X - BALL_R, p.x));
+        let py = Math.max(PAD_Y + BALL_R, Math.min(H - PAD_Y - BALL_R, p.y));
+        for (const b of balls) {
+          if (b === cb || b.pocketed) continue;
+          if (Math.hypot(b.x - px, b.y - py) < BALL_R * 2 + 1) return;
+        }
+        cb.pocketed = false; cb.x = px; cb.y = py;
+        ballInHand = false;
+        return;
+      }
+      aiming = true;
+      aimStartPos = p;
+      aimMoved = false;
+    }
+
+    function updateAim(p) {
+      const cb = cueBall();
+      const dx = cb.x - p.x;
+      const dy = cb.y - p.y;
+      aimAngle = Math.atan2(dy, dx);
+      const dist = Math.hypot(dx, dy);
+      power = Math.max(0.08, Math.min(1, (dist - 25) / 170));
+      powerFill.style.width = Math.round(power * 100) + '%';
+    }
+
+    function pointerMove(e) {
+      if (!aiming) return;
+      const p = toGameCoords(e.clientX, e.clientY);
+      if (!aimMoved) {
+        if (Math.hypot(p.x - aimStartPos.x, p.y - aimStartPos.y) < 12) return;
+        aimMoved = true;
+      }
+      updateAim(p);
+    }
+
+    function releaseAim() {
+      if (!aiming) return;
+      aiming = false;
+      if (!aimMoved) { power = 0; powerFill.style.width = '0%'; return; }
+      if (power > 0.1) {
+        const cb = cueBall();
+        const speed = power * 26;
+        cb.vx = Math.cos(aimAngle) * speed;
+        cb.vy = Math.sin(aimAngle) * speed;
+        pottedThisShot = [];
+        moving = true;
+      }
+      power = 0; powerFill.style.width = '0%';
+    }
+
+    canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); startAim(e); });
+    canvas.addEventListener('pointermove', pointerMove);
+    canvas.addEventListener('pointerup', releaseAim);
+    canvas.addEventListener('pointercancel', releaseAim);
+
+    function stepPhysics() {
+      if (!moving || modal.classList.contains('open') || paused) return;
+      const steps = 6;
+      let anyMoving = false;
+      for (let s = 0; s < steps; s++) {
+        for (const b of balls) {
+          if (b.pocketed) continue;
+          b.x += b.vx / steps;
+          b.y += b.vy / steps;
+          if (b.x - BALL_R < PAD_X) { b.x = PAD_X + BALL_R; b.vx = Math.abs(b.vx) * 0.86; }
+          if (b.x + BALL_R > W - PAD_X) { b.x = W - PAD_X - BALL_R; b.vx = -Math.abs(b.vx) * 0.86; }
+          if (b.y - BALL_R < PAD_Y) { b.y = PAD_Y + BALL_R; b.vy = Math.abs(b.vy) * 0.86; }
+          if (b.y + BALL_R > H - PAD_Y) { b.y = H - PAD_Y - BALL_R; b.vy = -Math.abs(b.vy) * 0.86; }
+          for (const [px, py] of POCKETS) {
+            if (Math.hypot(b.x - px, b.y - py) < POCKET_R) {
+              b.pocketed = true;
+              b.vx = b.vy = 0;
+              pottedThisShot.push(b.id);
+            }
+          }
+        }
+        for (let i = 0; i < balls.length; i++) {
+          const a = balls[i];
+          if (a.pocketed) continue;
+          for (let j = i + 1; j < balls.length; j++) {
+            const b = balls[j];
+            if (b.pocketed) continue;
+            const dx = b.x - a.x, dy = b.y - a.y;
+            const dist = Math.hypot(dx, dy);
+            const minD = BALL_R * 2;
+            if (dist > 0 && dist < minD) {
+              const nx = dx / dist, ny = dy / dist;
+              const overlap = (minD - dist) * 0.5;
+              a.x -= nx * overlap; a.y -= ny * overlap;
+              b.x += nx * overlap; b.y += ny * overlap;
+              const dvx = b.vx - a.vx, dvy = b.vy - a.vy;
+              const imp = dvx * nx + dvy * ny;
+              if (imp < 0) {
+                const jImp = -imp * 0.94;
+                a.vx -= jImp * nx; a.vy -= jImp * ny;
+                b.vx += jImp * nx; b.vy += jImp * ny;
+              }
+            }
+          }
+        }
+      }
+      for (const b of balls) {
+        if (b.pocketed) continue;
+        b.vx *= 0.986; b.vy *= 0.986;
+        if (Math.hypot(b.vx, b.vy) < 0.08) { b.vx = b.vy = 0; }
+        else anyMoving = true;
+      }
+      if (!anyMoving) {
+        moving = false;
+        resolveTurn();
+      }
+    }
+
+    function resolveTurn() {
+      const other = turn === 1 ? 2 : 1;
+      const cuePotted = pottedThisShot.includes(0);
+      const eightPotted = pottedThisShot.includes(8);
+      const ownPotted = pottedThisShot.some(id => isOwnBall(turn, id));
+
+      if (eightPotted) {
+        const ownRemaining = remainingOwn(turn);
+        const win = !cuePotted && ownRemaining === 0 ? turn : other;
+        gameOver = true;
+        modalTitle.textContent = 'Победил Игрок ' + win;
+        modalText.textContent = win === turn
+          ? 'Чёрный шар забит по правилам — победа!'
+          : 'Чёрный шар забит раньше времени.';
+        modalBtn.textContent = 'Играть';
+        modal.classList.add('open');
+        return;
+      }
+
+      if (cuePotted) {
+        ballInHand = true;
+        turn = other;
+        updateHud();
+        updateTurnVisual();
+        showTurnBadge(turn);
+        return;
+      }
+
+      if (ownPotted) {
+        updateHud();
+        updateTurnVisual();
+        showToast('Забил! Ходит Игрок ' + turn + ' ещё раз');
+        showTurnBadge(turn, 'ЕЩЁ РАЗ — ИГРОК ' + turn);
+        return;
+      }
+
+      turn = other;
+      updateHud();
+      updateTurnVisual();
+      showTurnBadge(turn);
+    }
+
+    function drawBall(b) {
+      if (b.pocketed) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(b.x + 2, b.y + BALL_R * 0.7, BALL_R * 0.95, BALL_R * 0.4, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, BALL_R, 0, Math.PI * 2);
+
+      let baseColor;
+      if (b.id === 0) baseColor = themeColors.cueColor;
+      else if (b.id === 8) baseColor = themeColors.black;
+      else if (isRedBall(b.id)) baseColor = themeColors.red;
+      else baseColor = themeColors.blue;
+
+      ctx.fillStyle = baseColor;
+      ctx.fill();
+
+      const grad = ctx.createRadialGradient(
+        b.x - BALL_R * 0.4, b.y - BALL_R * 0.4, 1,
+        b.x, b.y, BALL_R * 1.1
+      );
+      grad.addColorStop(0, 'rgba(255,255,255,0.55)');
+      grad.addColorStop(0.45, 'rgba(255,255,255,0.05)');
+      grad.addColorStop(1, 'rgba(0,0,0,0.35)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = 'rgba(255,255,255,0.95)';
+      ctx.stroke();
+
+      if (b.id === 8) {
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, BALL_R * 0.6, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '900 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('8', b.x, b.y + 1);
+      }
+      ctx.restore();
+    }
+
+    function traceAim(cb, angle, maxLen) {
+      const dx = Math.cos(angle), dy = Math.sin(angle);
+      const step = 2;
+      let x = cb.x, y = cb.y;
+      let len = 0;
+      let hitBall = null;
+      let hitPoint = { x, y };
+
+      while (len < maxLen) {
+        const nx = x + dx * step;
+        const ny = y + dy * step;
+        if (nx < PAD_X + BALL_R || nx > W - PAD_X - BALL_R || ny < PAD_Y + BALL_R || ny > H - PAD_Y - BALL_R) {
+          break;
+        }
+        let hit = null;
+        for (const b of balls) {
+          if (b === cb || b.pocketed) continue;
+          if (Math.hypot(b.x - nx, b.y - ny) <= BALL_R * 2) {
+            hit = b;
+            break;
+          }
+        }
+        if (hit) {
+          hitBall = hit;
+          hitPoint = { x: nx, y: ny };
+          break;
+        }
+        x = nx; y = ny;
+        len += step;
+        hitPoint = { x, y };
+      }
+      return { hitPoint, hitBall, dx, dy };
+    }
+
+    function traceLine(startX, startY, ux, uy, maxLen, ignoreBall) {
+      const step = 3;
+      let x = startX, y = startY;
+      let len = 0;
+      while (len < maxLen) {
+        const nx = x + ux * step;
+        const ny = y + uy * step;
+        if (nx < PAD_X + BALL_R || nx > W - PAD_X - BALL_R || ny < PAD_Y + BALL_R || ny > H - PAD_Y - BALL_R) {
+          return { x: nx - ux * step, y: ny - uy * step };
+        }
+        for (const b of balls) {
+          if (b.pocketed || b === ignoreBall) continue;
+          if (Math.hypot(b.x - nx, b.y - ny) < BALL_R * 2) {
+            return { x: nx - ux * step, y: ny - uy * step };
+          }
+        }
+        x = nx; y = ny;
+        len += step;
+      }
+      return { x, y };
+    }
+
+    function wouldPocket(bx, by, ux, uy) {
+      for (const [px, py] of POCKETS) {
+        const dx = px - bx, dy = py - by;
+        const dot = dx * ux + dy * uy;
+        if (dot <= 0) continue;
+        const closestX = bx + ux * dot;
+        const closestY = by + uy * dot;
+        const dist = Math.hypot(px - closestX, py - closestY);
+        if (dist < POCKET_R * 0.95) return true;
+      }
+      return false;
+    }
+
+    function draw() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = window.innerWidth, ch = window.innerHeight;
+      if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+        canvas.width = Math.round(cw * dpr);
+        canvas.height = Math.round(ch * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = themeColors.bg;
+      ctx.fillRect(0, 0, cw, ch);
+
+      const scale = Math.min(cw / W, ch / H);
+      const ox = (cw - W * scale) / 2;
+      const oy = (ch - H * scale) / 2;
+
+      ctx.save();
+      ctx.translate(ox, oy);
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = themeColors.wood;
+      ctx.beginPath();
+      ctx.roundRect(PAD_X - 30, PAD_Y - 30, TABLE_W + 60, TABLE_H + 60, 26);
+      ctx.fill();
+
+      ctx.fillStyle = themeColors.cloth;
+      ctx.beginPath();
+      ctx.roundRect(PAD_X - 6, PAD_Y - 6, TABLE_W + 12, TABLE_H + 12, 10);
+      ctx.fill();
+
+      for (const [px, py] of POCKETS) {
+        ctx.beginPath();
+        ctx.arc(px, py, POCKET_R + 3, 0, Math.PI * 2);
+        ctx.fillStyle = themeColors.wood;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(px, py, POCKET_R, 0, Math.PI * 2);
+        ctx.fillStyle = themeColors.pocket;
+        ctx.fill();
+      }
+
+      const cb = cueBall();
+      if (!moving && !gameOver && !cb.pocketed) {
+        const trace = traceAim(cb, aimAngle, 1400);
+
+        ctx.save();
+        ctx.setLineDash([8, 8]);
+        ctx.strokeStyle = themeColors.aimLine;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(cb.x, cb.y);
+        ctx.lineTo(trace.hitPoint.x, trace.hitPoint.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.beginPath();
+        ctx.arc(trace.hitPoint.x, trace.hitPoint.y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.95)';
+        ctx.fill();
+
+        if (trace.hitBall) {
+          ctx.beginPath();
+          ctx.arc(trace.hitPoint.x, trace.hitPoint.y, BALL_R, 0, Math.PI * 2);
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = 'rgba(255,255,255,0.14)';
+          ctx.fill();
+
+          const tdx = trace.hitBall.x - trace.hitPoint.x;
+          const tdy = trace.hitBall.y - trace.hitPoint.y;
+          const tdist = Math.hypot(tdx, tdy);
+          if (tdist > 0.1) {
+            const ux = tdx / tdist, uy = tdy / tdist;
+            const good = wouldPocket(trace.hitBall.x, trace.hitBall.y, ux, uy);
+            const end = traceLine(trace.hitBall.x, trace.hitBall.y, ux, uy, 500, trace.hitBall);
+            ctx.strokeStyle = good ? themeColors.aimGood : themeColors.aimBad;
+            ctx.lineWidth = 3.5;
+            ctx.beginPath();
+            ctx.moveTo(trace.hitBall.x, trace.hitBall.y);
+            ctx.lineTo(end.x, end.y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(end.x, end.y, 5, 0, Math.PI * 2);
+            ctx.fillStyle = good ? themeColors.aimGood : themeColors.aimBad;
+            ctx.fill();
+          }
+        }
+
+        const pull = 28 + power * 90;
+        const sx = cb.x - Math.cos(aimAngle) * pull;
+        const sy = cb.y - Math.sin(aimAngle) * pull;
+        const ex = cb.x - Math.cos(aimAngle) * (pull + 190);
+        const ey = cb.y - Math.sin(aimAngle) * (pull + 190);
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      for (const b of balls) drawBall(b);
+
+      if (ballInHand) {
+        ctx.fillStyle = 'rgba(255,255,255,0.95)';
+        ctx.font = '900 17px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('КОСНИСЬ СТОЛА — ПОСТАВИТЬ БИТОК', W / 2, PAD_Y + 30);
+      }
+      ctx.restore();
+    }
+
+    function loop() {
+      if (!paused) { stepPhysics(); draw(); }
+      requestAnimationFrame(loop);
+    }
+
+    document.getElementById('rulesBtn').onclick = () => {
+      modalTitle.textContent = 'Правила';
+      modalText.textContent = 'Игрок 1 забивает красные, Игрок 2 — синие. Свой шар забит → бьёшь ещё раз. Чёрный — только когда свои закончились. Жёлтая линия — куда пойдёт шар, зелёная — попадёт в лузу.';
+      modalBtn.textContent = 'Понятно';
+      modal.classList.add('open');
+    };
+    document.getElementById('exitBtn').onclick = () => {
+      modalTitle.textContent = 'Начать заново?';
+      modalText.textContent = 'Сбросить стол и начать партию сначала?';
+      modalBtn.textContent = 'Сбросить';
+      modal.classList.add('open');
+    };
+    modalBtn.onclick = () => {
+      modal.classList.remove('open');
+      if (gameOver || modalBtn.textContent === 'Сбросить') rackBalls();
+    };
+    modal.addEventListener('click', e => {
+      if (e.target === modal && !gameOver) modal.classList.remove('open');
+    });
+
+    // ===== Кнопка «← МЕНЮ»: выход только по долгому нажатию (0.6 с) =====
+    let holdTimer = null;
+    let holdFired = false;
+
+    function startHold(e) {
+      e.preventDefault();
+      holdFired = false;
+      menuBtn.textContent = 'ДЕРЖИ...';
+      menuBtn.style.background = 'rgba(239, 68, 68, 0.9)';
+      menuBtn.style.color = '#ffffff';
+      holdTimer = setTimeout(() => {
+        holdFired = true;
+        try { window.parent.postMessage({ type: 'game-exit' }, '*'); } catch (err) {}
+      }, 600);
+    }
+    function cancelHold() {
+      clearTimeout(holdTimer);
+      holdTimer = null;
+      if (!holdFired) {
+        menuBtn.textContent = '← МЕНЮ';
+        menuBtn.style.background = '';
+        menuBtn.style.color = '';
+      }
+    }
+
+    menuBtn.addEventListener('pointerdown', startHold);
+    menuBtn.addEventListener('pointerup', cancelHold);
+    menuBtn.addEventListener('pointercancel', cancelHold);
+    menuBtn.addEventListener('pointerleave', cancelHold);
+    menuBtn.addEventListener('contextmenu', e => e.preventDefault());
+
+    // ===== Тема и пауза от родителя =====
+    window.addEventListener('message', e => {
+      if (!e.data || typeof e.data !== 'object') return;
+      if (e.data.type === 'cc-pause') paused = true;
+      else if (e.data.type === 'cc-resume') paused = false;
+      else if (e.data.type === 'game-theme' && e.data.theme) {
+        document.documentElement.dataset.theme = e.data.theme;
+        readThemeColors();
+        updateTurnVisual();
+      }
+    });
+    try { window.parent.postMessage({ type: 'game-need-theme' }, '*'); } catch (e) {}
+
+    rackBalls();
+    loop();
+  </script>
+</body>
+</html>
